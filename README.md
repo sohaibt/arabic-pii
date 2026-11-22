@@ -76,7 +76,7 @@ print(unmask(masked, vault))  # IBAN SA0380000000608010167519
 - **Fewer false hits.** IDs and IBANs must pass their checksums. Random 10-digit order numbers, foreign phone numbers and codes like `INV-1012345672` are left alone.
 - **Arabic-aware.** It handles Arabic-Indic and Persian digits, mixed Arabic and Latin lines, and Arabic names found from cue words.
 - **Made for agents.** It ships a ready Claude Code hook, reversible placeholders and a hash-only receipt.
-- **Small and auditable.** About 400 lines of standard-library Python. It is fast enough to run before every prompt.
+- **Small and auditable.** About 500 lines of standard-library Python. It is fast enough to run before every prompt.
 
 ## Limits
 
