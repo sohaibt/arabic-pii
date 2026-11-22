@@ -85,19 +85,33 @@ def _classify(d, plus):
 def _number_spans(norm):
     """Yield (type, start, end) for IDs and phones inside digit runs."""
     for m in _CHUNK.finditer(norm):
-        groups = [(g.start(), g.end()) for g in re.finditer(r"[0-9]+", m.group())]
-        plus = m.group().startswith("+")
-        # ponytail: O(groups^2) per run, capped at 15 digits; fine for text.
-        for i in range(len(groups)):
-            digits = ""
-            for j in range(i, len(groups)):
-                digits += m.group()[groups[j][0]:groups[j][1]]
+        run = m.group()
+        groups = [(g.start(), g.end()) for g in re.finditer(r"[0-9]+", run)]
+        first = 0
+        if run.startswith("+"):
+            # A "+" run is one phone number. If it is not a GCC mobile,
+            # leave the whole run alone; if it is, look on after it.
+            digits, best = "", None
+            for j, (a, b) in enumerate(groups):
+                digits += run[a:b]
                 if len(digits) > 15:
                     break
-                kind = _classify(digits, plus and i == 0)
+                if _classify(digits, True):
+                    best = j
+            if best is None:
+                continue
+            yield "PHONE", m.start(), m.start() + groups[best][1]
+            first = best + 1
+        # ponytail: O(groups^2) per run, capped at 15 digits; fine for text.
+        for i in range(first, len(groups)):
+            digits = ""
+            for j in range(i, len(groups)):
+                digits += run[groups[j][0]:groups[j][1]]
+                if len(digits) > 15:
+                    break
+                kind = _classify(digits, False)
                 if kind:
-                    start = m.start() + (0 if plus and i == 0 else groups[i][0])
-                    yield kind, start, m.start() + groups[j][1]
+                    yield kind, m.start() + groups[i][0], m.start() + groups[j][1]
 
 
 def _resolve(found):

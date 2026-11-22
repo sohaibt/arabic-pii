@@ -1,0 +1,208 @@
+{"id": "c001", "lang": "ar", "text": "رقم الهوية الوطنية: ١٩٧٢٢٨١٨٦٧", "expect": [["SA_ID", "١٩٧٢٢٨١٨٦٧", "high"]]}
+{"id": "c002", "lang": "en", "text": "National ID ۱۰۱۱ ۶۴۱ ۰۴۸ verified", "expect": [["SA_ID", "۱۰۱۱ ۶۴۱ ۰۴۸", "high"]]}
+{"id": "c003", "lang": "ar", "text": "العميل رقم هويته 1004-079-339 وتم التحقق", "expect": [["SA_ID", "1004-079-339", "high"]]}
+{"id": "c004", "lang": "en", "text": "id=1791566852;", "expect": [["SA_ID", "1791566852", "high"]]}
+{"id": "c005", "lang": "ar", "text": "هوية المريض ١٩٦٦ ٠٨٨ ٨٤٩", "expect": [["SA_ID", "١٩٦٦ ٠٨٨ ٨٤٩", "high"]]}
+{"id": "c006", "lang": "ar", "text": "رقم الهوية الوطنية: 1056-734-062", "expect": [["SA_ID", "1056-734-062", "high"]]}
+{"id": "c007", "lang": "en", "text": "National ID 1884237783 verified", "expect": [["SA_ID", "1884237783", "high"]]}
+{"id": "c008", "lang": "ar", "text": "العميل رقم هويته ١٢٦٠ ٢٤١ ٦٨٠ وتم التحقق", "expect": [["SA_ID", "١٢٦٠ ٢٤١ ٦٨٠", "high"]]}
+{"id": "c009", "lang": "en", "text": "id=١٤٤٨-٥٦٢-٨٦٦;", "expect": [["SA_ID", "١٤٤٨-٥٦٢-٨٦٦", "high"]]}
+{"id": "c010", "lang": "ar", "text": "هوية المريض ۱۹۰۶۳۰۷۱۳۵", "expect": [["SA_ID", "۱۹۰۶۳۰۷۱۳۵", "high"]]}
+{"id": "c011", "lang": "ar", "text": "رقم الهوية الوطنية: 1067 337 335", "expect": [["SA_ID", "1067 337 335", "high"]]}
+{"id": "c012", "lang": "en", "text": "National ID 1549-440-558 verified", "expect": [["SA_ID", "1549-440-558", "high"]]}
+{"id": "c013", "lang": "ar", "text": "العميل رقم هويته 1357928561 وتم التحقق", "expect": [["SA_ID", "1357928561", "high"]]}
+{"id": "c014", "lang": "en", "text": "id=۱۹۹۰ ۱۶۸ ۱۵۳;", "expect": [["SA_ID", "۱۹۹۰ ۱۶۸ ۱۵۳", "high"]]}
+{"id": "c015", "lang": "ar", "text": "هوية المريض 1358-989-653", "expect": [["SA_ID", "1358-989-653", "high"]]}
+{"id": "c016", "lang": "ar", "text": "رقم الهوية الوطنية: 1303480147", "expect": [["SA_ID", "1303480147", "high"]]}
+{"id": "c017", "lang": "en", "text": "National ID 1699 811 665 verified", "expect": [["SA_ID", "1699 811 665", "high"]]}
+{"id": "c018", "lang": "ar", "text": "العميل رقم هويته ۱۳۹۴-۰۴۶-۸۹۸ وتم التحقق", "expect": [["SA_ID", "۱۳۹۴-۰۴۶-۸۹۸", "high"]]}
+{"id": "c019", "lang": "en", "text": "id=1278245939;", "expect": [["SA_ID", "1278245939", "high"]]}
+{"id": "c020", "lang": "ar", "text": "هوية المريض ۱۴۵۴ ۳۵۶ ۹۹۷", "expect": [["SA_ID", "۱۴۵۴ ۳۵۶ ۹۹۷", "high"]]}
+{"id": "c021", "lang": "ar", "text": "رقم الإقامة 2304369123", "expect": [["SA_IQAMA", "2304369123", "high"]]}
+{"id": "c022", "lang": "en", "text": "Iqama no. 2312261619", "expect": [["SA_IQAMA", "2312261619", "high"]]}
+{"id": "c023", "lang": "en", "text": "iqama:2383752108", "expect": [["SA_IQAMA", "2383752108", "high"]]}
+{"id": "c024", "lang": "ar", "text": "رقم الإقامة ٢٧٧٨٢٧٥٨٤٨", "expect": [["SA_IQAMA", "٢٧٧٨٢٧٥٨٤٨", "high"]]}
+{"id": "c025", "lang": "en", "text": "Iqama no. ۲۹۳۷۲۰۶۶۲۷", "expect": [["SA_IQAMA", "۲۹۳۷۲۰۶۶۲۷", "high"]]}
+{"id": "c026", "lang": "en", "text": "iqama:2366061915", "expect": [["SA_IQAMA", "2366061915", "high"]]}
+{"id": "c027", "lang": "ar", "text": "رقم الإقامة 2816268524", "expect": [["SA_IQAMA", "2816268524", "high"]]}
+{"id": "c028", "lang": "en", "text": "Iqama no. 2589574744", "expect": [["SA_IQAMA", "2589574744", "high"]]}
+{"id": "c029", "lang": "en", "text": "iqama:2120017443", "expect": [["SA_IQAMA", "2120017443", "high"]]}
+{"id": "c030", "lang": "ar", "text": "رقم الإقامة ۲۰۱۶۹۶۱۰۱۹", "expect": [["SA_IQAMA", "۲۰۱۶۹۶۱۰۱۹", "high"]]}
+{"id": "c031", "lang": "en", "text": "Iqama no. ٢٣٤٩٤٤٥٩٧٩", "expect": [["SA_IQAMA", "٢٣٤٩٤٤٥٩٧٩", "high"]]}
+{"id": "c032", "lang": "en", "text": "iqama:2516399199", "expect": [["SA_IQAMA", "2516399199", "high"]]}
+{"id": "c033", "lang": "ar", "text": "رقم الهوية الإماراتية 784-1975-8592149-3", "expect": [["AE_ID", "784-1975-8592149-3", "high"]]}
+{"id": "c034", "lang": "en", "text": "Emirates ID: 784201545200046", "expect": [["AE_ID", "784201545200046", "high"]]}
+{"id": "c035", "lang": "en", "text": "EID=٧٨٤ ١٩٩٨ ٧١٩٠٠٣٠ ٦", "expect": [["AE_ID", "٧٨٤ ١٩٩٨ ٧١٩٠٠٣٠ ٦", "high"]]}
+{"id": "c036", "lang": "ar", "text": "رقم الهوية الإماراتية 784-1999-3270655-1", "expect": [["AE_ID", "784-1999-3270655-1", "high"]]}
+{"id": "c037", "lang": "en", "text": "Emirates ID: ٧٨٤١٩٨٣٣٥٨١٩٢١٩", "expect": [["AE_ID", "٧٨٤١٩٨٣٣٥٨١٩٢١٩", "high"]]}
+{"id": "c038", "lang": "en", "text": "EID=784 1971 8394694 2", "expect": [["AE_ID", "784 1971 8394694 2", "high"]]}
+{"id": "c039", "lang": "ar", "text": "رقم الهوية الإماراتية 784-1951-3130795-1", "expect": [["AE_ID", "784-1951-3130795-1", "high"]]}
+{"id": "c040", "lang": "en", "text": "Emirates ID: 784199038269314", "expect": [["AE_ID", "784199038269314", "high"]]}
+{"id": "c041", "lang": "en", "text": "EID=784 2009 1943365 4", "expect": [["AE_ID", "784 2009 1943365 4", "high"]]}
+{"id": "c042", "lang": "ar", "text": "رقم الهوية الإماراتية ۷۸۴-۱۹۸۲-۷۴۳۶۲۹۳-۲", "expect": [["AE_ID", "۷۸۴-۱۹۸۲-۷۴۳۶۲۹۳-۲", "high"]]}
+{"id": "c043", "lang": "en", "text": "Emirates ID: ٧٨٤١٩٥٥٠٢١٠٥٤٢٢", "expect": [["AE_ID", "٧٨٤١٩٥٥٠٢١٠٥٤٢٢", "high"]]}
+{"id": "c044", "lang": "en", "text": "EID=۷۸۴ ۱۹۶۶ ۵۹۲۳۹۳۲ ۹", "expect": [["AE_ID", "۷۸۴ ۱۹۶۶ ۵۹۲۳۹۳۲ ۹", "high"]]}
+{"id": "c045", "lang": "ar", "text": "رقم الهوية الإماراتية 784-1963-4096137-2", "expect": [["AE_ID", "784-1963-4096137-2", "high"]]}
+{"id": "c046", "lang": "en", "text": "Emirates ID: ۷۸۴۱۹۵۹۳۹۹۷۰۱۶۶", "expect": [["AE_ID", "۷۸۴۱۹۵۹۳۹۹۷۰۱۶۶", "high"]]}
+{"id": "c047", "lang": "en", "text": "EID=٧٨٤ ١٩٩١ ٦٤٦٠٨٣٩ ٢", "expect": [["AE_ID", "٧٨٤ ١٩٩١ ٦٤٦٠٨٣٩ ٢", "high"]]}
+{"id": "c048", "lang": "ar", "text": "الآيبان AE860877476073956397004", "expect": [["IBAN", "AE860877476073956397004", "high"]]}
+{"id": "c049", "lang": "en", "text": "IBAN: BH73 RDPD 5920 3030 8480 28", "expect": [["IBAN", "BH73 RDPD 5920 3030 8480 28", "high"]]}
+{"id": "c050", "lang": "ar", "text": "حوّل المبلغ إلى KW55VDIA8614163711411656484714 اليوم", "expect": [["IBAN", "KW55VDIA8614163711411656484714", "high"]]}
+{"id": "c051", "lang": "ar", "text": "الآيبان OM18 7420 5176 3203 4654 145", "expect": [["IBAN", "OM18 7420 5176 3203 4654 145", "high"]]}
+{"id": "c052", "lang": "en", "text": "IBAN: QA20YZRK841071959904201630925", "expect": [["IBAN", "QA20YZRK841071959904201630925", "high"]]}
+{"id": "c053", "lang": "ar", "text": "حوّل المبلغ إلى SA93 0205 6737 2194 9892 5235 اليوم", "expect": [["IBAN", "SA93 0205 6737 2194 9892 5235", "high"]]}
+{"id": "c054", "lang": "ar", "text": "الآيبان AE253021231000240382246", "expect": [["IBAN", "AE253021231000240382246", "high"]]}
+{"id": "c055", "lang": "en", "text": "IBAN: BH72 PHXC 4228 8616 8864 70", "expect": [["IBAN", "BH72 PHXC 4228 8616 8864 70", "high"]]}
+{"id": "c056", "lang": "ar", "text": "حوّل المبلغ إلى KW02GGIT2299450932691474306330 اليوم", "expect": [["IBAN", "KW02GGIT2299450932691474306330", "high"]]}
+{"id": "c057", "lang": "ar", "text": "الآيبان OM65 4842 4912 6421 4308 102", "expect": [["IBAN", "OM65 4842 4912 6421 4308 102", "high"]]}
+{"id": "c058", "lang": "en", "text": "IBAN: QA24WOMP431811574724361474159", "expect": [["IBAN", "QA24WOMP431811574724361474159", "high"]]}
+{"id": "c059", "lang": "ar", "text": "حوّل المبلغ إلى SA77 2688 6840 3078 8365 4876 اليوم", "expect": [["IBAN", "SA77 2688 6840 3078 8365 4876", "high"]]}
+{"id": "c060", "lang": "ar", "text": "الآيبان AE052730432102201373730", "expect": [["IBAN", "AE052730432102201373730", "high"]]}
+{"id": "c061", "lang": "en", "text": "IBAN: BH34 NGJW 7425 4769 0473 55", "expect": [["IBAN", "BH34 NGJW 7425 4769 0473 55", "high"]]}
+{"id": "c062", "lang": "ar", "text": "حوّل المبلغ إلى KW10VBHP6802762517527883907995 اليوم", "expect": [["IBAN", "KW10VBHP6802762517527883907995", "high"]]}
+{"id": "c063", "lang": "ar", "text": "الآيبان OM50 9897 2632 7976 3791 563", "expect": [["IBAN", "OM50 9897 2632 7976 3791 563", "high"]]}
+{"id": "c064", "lang": "en", "text": "IBAN: QA15IURQ640593903256999766890", "expect": [["IBAN", "QA15IURQ640593903256999766890", "high"]]}
+{"id": "c065", "lang": "ar", "text": "حوّل المبلغ إلى SA30 1119 0165 9014 3092 5428 اليوم", "expect": [["IBAN", "SA30 1119 0165 9014 3092 5428", "high"]]}
+{"id": "c066", "lang": "ar", "text": "جوال: +966 54 524 9425", "expect": [["PHONE", "+966 54 524 9425", "high"]]}
+{"id": "c067", "lang": "en", "text": "call me on +٩٦٦٥٠٢٤٢٤٨٤٢", "expect": [["PHONE", "+٩٦٦٥٠٢٤٢٤٨٤٢", "high"]]}
+{"id": "c068", "lang": "ar", "text": "رقم التواصل 00966586799908", "expect": [["PHONE", "00966586799908", "high"]]}
+{"id": "c069", "lang": "en", "text": "WhatsApp ٠٥٠٣٥٨٥٤٢٨", "expect": [["PHONE", "٠٥٠٣٥٨٥٤٢٨", "high"]]}
+{"id": "c070", "lang": "ar", "text": "جوال: ٠٥٤-٠٦٧-٠٨٢٨", "expect": [["PHONE", "٠٥٤-٠٦٧-٠٨٢٨", "high"]]}
+{"id": "c071", "lang": "en", "text": "call me on +٩٦٦-٥٨-٠٨٤-٥١٢٥", "expect": [["PHONE", "+٩٦٦-٥٨-٠٨٤-٥١٢٥", "high"]]}
+{"id": "c072", "lang": "ar", "text": "رقم التواصل +966 50 568 3833", "expect": [["PHONE", "+966 50 568 3833", "high"]]}
+{"id": "c073", "lang": "en", "text": "WhatsApp +966596687581", "expect": [["PHONE", "+966596687581", "high"]]}
+{"id": "c074", "lang": "ar", "text": "جوال: +971 50 472 0791", "expect": [["PHONE", "+971 50 472 0791", "high"]]}
+{"id": "c075", "lang": "en", "text": "call me on +971564485967", "expect": [["PHONE", "+971564485967", "high"]]}
+{"id": "c076", "lang": "ar", "text": "رقم التواصل ٠٠٩٧١٥٨٩٩٩٨٠٣٣", "expect": [["PHONE", "٠٠٩٧١٥٨٩٩٩٨٠٣٣", "high"]]}
+{"id": "c077", "lang": "en", "text": "WhatsApp ٠٥٠٧٧٣٩٤٠٩", "expect": [["PHONE", "٠٥٠٧٧٣٩٤٠٩", "high"]]}
+{"id": "c078", "lang": "ar", "text": "جوال: 050-663-7153", "expect": [["PHONE", "050-663-7153", "high"]]}
+{"id": "c079", "lang": "en", "text": "call me on +۹۷۱-۵۸-۷۰۳-۶۷۲۷", "expect": [["PHONE", "+۹۷۱-۵۸-۷۰۳-۶۷۲۷", "high"]]}
+{"id": "c080", "lang": "ar", "text": "رقم التواصل +971 54 107 8201", "expect": [["PHONE", "+971 54 107 8201", "high"]]}
+{"id": "c081", "lang": "en", "text": "WhatsApp +971562242667", "expect": [["PHONE", "+971562242667", "high"]]}
+{"id": "c082", "lang": "ar", "text": "جوال: +965 9498 4538", "expect": [["PHONE", "+965 9498 4538", "high"]]}
+{"id": "c083", "lang": "en", "text": "call me on +96555414654", "expect": [["PHONE", "+96555414654", "high"]]}
+{"id": "c084", "lang": "ar", "text": "رقم التواصل 0096564925324", "expect": [["PHONE", "0096564925324", "high"]]}
+{"id": "c085", "lang": "en", "text": "WhatsApp +965-6707-8030", "expect": [["PHONE", "+965-6707-8030", "high"]]}
+{"id": "c086", "lang": "ar", "text": "جوال: +974 6029 1308", "expect": [["PHONE", "+974 6029 1308", "high"]]}
+{"id": "c087", "lang": "en", "text": "call me on +97465466016", "expect": [["PHONE", "+97465466016", "high"]]}
+{"id": "c088", "lang": "ar", "text": "رقم التواصل 0097457317391", "expect": [["PHONE", "0097457317391", "high"]]}
+{"id": "c089", "lang": "en", "text": "WhatsApp +974-6397-3898", "expect": [["PHONE", "+974-6397-3898", "high"]]}
+{"id": "c090", "lang": "ar", "text": "جوال: +973 3465 0983", "expect": [["PHONE", "+973 3465 0983", "high"]]}
+{"id": "c091", "lang": "en", "text": "call me on +97338777330", "expect": [["PHONE", "+97338777330", "high"]]}
+{"id": "c092", "lang": "ar", "text": "رقم التواصل 0097338815364", "expect": [["PHONE", "0097338815364", "high"]]}
+{"id": "c093", "lang": "en", "text": "WhatsApp +973-6954-3041", "expect": [["PHONE", "+973-6954-3041", "high"]]}
+{"id": "c094", "lang": "ar", "text": "جوال: +968 9858 2740", "expect": [["PHONE", "+968 9858 2740", "high"]]}
+{"id": "c095", "lang": "en", "text": "call me on +96891472973", "expect": [["PHONE", "+96891472973", "high"]]}
+{"id": "c096", "lang": "ar", "text": "رقم التواصل 0096871357595", "expect": [["PHONE", "0096871357595", "high"]]}
+{"id": "c097", "lang": "en", "text": "WhatsApp +968-7898-5145", "expect": [["PHONE", "+968-7898-5145", "high"]]}
+{"id": "c098", "lang": "ar", "text": "البريد: noura.q@example.sa", "expect": [["EMAIL", "noura.q@example.sa", "high"]]}
+{"id": "c099", "lang": "en", "text": "email k.otaibi@example.com please", "expect": [["EMAIL", "k.otaibi@example.com", "high"]]}
+{"id": "c100", "lang": "ar", "text": "راسلني على fahad_92@mail.example.ae.", "expect": [["EMAIL", "fahad_92@mail.example.ae", "high"]]}
+{"id": "c101", "lang": "en", "text": "<ops+gcc@example.org>", "expect": [["EMAIL", "ops+gcc@example.org", "high"]]}
+{"id": "c102", "lang": "ar", "text": "بريده s.alharbi@example.co.uk", "expect": [["EMAIL", "s.alharbi@example.co.uk", "high"]]}
+{"id": "c103", "lang": "en", "text": "cc: reem@example.qa", "expect": [["EMAIL", "reem@example.qa", "high"]]}
+{"id": "c104", "lang": "ar", "text": "السيد خالد العتيبي سيحضر الاجتماع", "expect": [["AR_NAME", "خالد العتيبي", "high"]]}
+{"id": "c105", "lang": "ar", "text": "اسمي سارة القحطاني", "expect": [["AR_NAME", "سارة القحطاني", "high"]]}
+{"id": "c106", "lang": "ar", "text": "المريضة نورة بنت سعد راجعت العيادة", "expect": [["AR_NAME", "نورة بنت سعد", "high"]]}
+{"id": "c107", "lang": "ar", "text": "العميل فهد الدوسري طلب استرجاع المبلغ", "expect": [["AR_NAME", "فهد الدوسري", "high"]]}
+{"id": "c108", "lang": "ar", "text": "الأستاذة منيرة الشهري", "expect": [["AR_NAME", "منيرة الشهري", "high"]]}
+{"id": "c109", "lang": "ar", "text": "الدكتور جابر الحارثي في العيادة", "expect": [["AR_NAME", "جابر الحارثي", "high"]]}
+{"id": "c110", "lang": "ar", "text": "المهندس عبدالعزيز آل الشيخ", "expect": [["AR_NAME", "عبدالعزيز آل الشيخ", "high"]]}
+{"id": "c111", "lang": "ar", "text": "الشيخ ماجد بن فيصل", "expect": [["AR_NAME", "ماجد بن فيصل", "high"]]}
+{"id": "c112", "lang": "ar", "text": "والسيدة مريم الزهراني حاضرة", "expect": [["AR_NAME", "مريم الزهراني", "high"]]}
+{"id": "c113", "lang": "ar", "text": "الطالبة ريم المطيري", "expect": [["AR_NAME", "ريم المطيري", "high"]]}
+{"id": "c114", "lang": "ar", "text": "المستفيد سلمان أبو حسن", "expect": [["AR_NAME", "سلمان أبو حسن", "high"]]}
+{"id": "c115", "lang": "ar", "text": "اسمه يزن", "expect": [["AR_NAME", "يزن", "high"]]}
+{"id": "c116", "lang": "ar", "text": "الأخت هيفاء الغامدي تسأل عن الطلب", "expect": [["AR_NAME", "هيفاء الغامدي", "high"]]}
+{"id": "c117", "lang": "ar", "text": "رسالة للسيد طلال", "expect": [["AR_NAME", "طلال", "high"]]}
+{"id": "c118", "lang": "ar", "text": "حضر محمد أحمد الاجتماع", "expect": [["AR_NAME", "محمد أحمد", "low"]]}
+{"id": "c119", "lang": "ar", "text": "وصل فهد السبيعي متأخرا", "expect": [["AR_NAME", "فهد السبيعي", "low"]]}
+{"id": "c120", "lang": "ar", "text": "تم تعيين عبير الحربي مديرة", "expect": [["AR_NAME", "عبير الحربي", "low"]]}
+{"id": "c121", "lang": "ar", "text": "السيد ناصر الشمري — هوية ٢٤٨٣٩٣٧٥٢٦ — جوال ٠٥٦٦٥٩٢٧٠٢", "expect": [["AR_NAME", "ناصر الشمري", "high"], ["SA_IQAMA", "٢٤٨٣٩٣٧٥٢٦", "high"], ["PHONE", "٠٥٦٦٥٩٢٧٠٢", "high"]]}
+{"id": "c122", "lang": "mixed", "text": "Customer: السيد علي الحربي, ID ۱۶۶۰۳۹۵۸۶۲, mobile 0552656149", "expect": [["AR_NAME", "علي الحربي", "high"], ["SA_ID", "۱۶۶۰۳۹۵۸۶۲", "high"], ["PHONE", "0552656149", "high"]]}
+{"id": "c123", "lang": "mixed", "text": "٢٦٧٩٥٧١٦٤٢,0589992810,السيد لطيفة العنزي", "expect": [["AR_NAME", "لطيفة العنزي", "high"], ["SA_IQAMA", "٢٦٧٩٥٧١٦٤٢", "high"], ["PHONE", "0589992810", "high"]]}
+{"id": "c124", "lang": "ar", "text": "السيد سعود القرني — هوية 1277854590 — جوال ٠٥٦٩٩٢٦٥٤٨", "expect": [["AR_NAME", "سعود القرني", "high"], ["SA_ID", "1277854590", "high"], ["PHONE", "٠٥٦٩٩٢٦٥٤٨", "high"]]}
+{"id": "c125", "lang": "mixed", "text": "Customer: السيد هند البقمي, ID 2260056516, mobile ٠٥٨٥٤٧١١١١", "expect": [["AR_NAME", "هند البقمي", "high"], ["SA_IQAMA", "2260056516", "high"], ["PHONE", "٠٥٨٥٤٧١١١١", "high"]]}
+{"id": "c126", "lang": "mixed", "text": "1326609532,0594531618,السيد تركي السهلي", "expect": [["AR_NAME", "تركي السهلي", "high"], ["SA_ID", "1326609532", "high"], ["PHONE", "0594531618", "high"]]}
+{"id": "c127", "lang": "ar", "text": "السيد أسماء الرشيدي — هوية 2196708230 — جوال 0596835585", "expect": [["AR_NAME", "أسماء الرشيدي", "high"], ["SA_IQAMA", "2196708230", "high"], ["PHONE", "0596835585", "high"]]}
+{"id": "c128", "lang": "mixed", "text": "Customer: السيد بدر الكعبي, ID ۱۰۴۲۷۲۸۶۶۵, mobile 0533158642", "expect": [["AR_NAME", "بدر الكعبي", "high"], ["SA_ID", "۱۰۴۲۷۲۸۶۶۵", "high"], ["PHONE", "0533158642", "high"]]}
+{"id": "c129", "lang": "mixed", "text": "۲۴۵۹۴۰۹۲۳۷,۰۵۰۰۵۰۰۸۶۵,السيد حصة المري", "expect": [["AR_NAME", "حصة المري", "high"], ["SA_IQAMA", "۲۴۵۹۴۰۹۲۳۷", "high"], ["PHONE", "۰۵۰۰۵۰۰۸۶۵", "high"]]}
+{"id": "c130", "lang": "ar", "text": "السيد جاسم الكواري — هوية 1120027774 — جوال 0596508165", "expect": [["AR_NAME", "جاسم الكواري", "high"], ["SA_ID", "1120027774", "high"], ["PHONE", "0596508165", "high"]]}
+{"id": "c131", "lang": "ar", "text": "رقم الطلب 1618483892", "expect": []}
+{"id": "c132", "lang": "en", "text": "Order ۲۱۹۶۸۲۴۰۹۸", "expect": []}
+{"id": "c133", "lang": "en", "text": "invoice ۱۴۳۸۱۴۲۹۰۰ paid", "expect": []}
+{"id": "c134", "lang": "ar", "text": "رقم الطلب ١٤٢٢٧٧٨٠٣٨", "expect": []}
+{"id": "c135", "lang": "en", "text": "Order 2977701979", "expect": []}
+{"id": "c136", "lang": "en", "text": "invoice 2582307351 paid", "expect": []}
+{"id": "c137", "lang": "ar", "text": "رقم الطلب ۲۶۲۶۷۶۶۰۸۸", "expect": []}
+{"id": "c138", "lang": "en", "text": "Order ۲۵۷۶۷۶۵۷۸۱", "expect": []}
+{"id": "c139", "lang": "en", "text": "invoice ١٩٤٩٦٣٣٢٩٦ paid", "expect": []}
+{"id": "c140", "lang": "ar", "text": "رقم الطلب ۲۵۱۳۰۴۷۴۵۵", "expect": []}
+{"id": "c141", "lang": "en", "text": "Order 2470327610", "expect": []}
+{"id": "c142", "lang": "en", "text": "invoice ٢٠٦٦٤٠٦٤٣٠ paid", "expect": []}
+{"id": "c143", "lang": "ar", "text": "رقم الطلب ٢٧٢٥٧٩٣٦٣٣", "expect": []}
+{"id": "c144", "lang": "en", "text": "Order 2635479010", "expect": []}
+{"id": "c145", "lang": "en", "text": "invoice 1164886584 paid", "expect": []}
+{"id": "c146", "lang": "en", "text": "tracking 4070270863", "expect": []}
+{"id": "c147", "lang": "en", "text": "tracking 3662980798", "expect": []}
+{"id": "c148", "lang": "en", "text": "tracking 7592687744", "expect": []}
+{"id": "c149", "lang": "en", "text": "tracking 9884305128", "expect": []}
+{"id": "c150", "lang": "en", "text": "tracking 6613510140", "expect": []}
+{"id": "c151", "lang": "en", "text": "tracking 5307845342", "expect": []}
+{"id": "c152", "lang": "en", "text": "tracking 5558650490", "expect": []}
+{"id": "c153", "lang": "en", "text": "tracking 3043777701", "expect": []}
+{"id": "c154", "lang": "en", "text": "ref 447693830205", "expect": []}
+{"id": "c155", "lang": "en", "text": "ref 310770838209", "expect": []}
+{"id": "c156", "lang": "en", "text": "ref 509705509973", "expect": []}
+{"id": "c157", "lang": "en", "text": "ref 32539012709", "expect": []}
+{"id": "c158", "lang": "en", "text": "ref 7170590621366", "expect": []}
+{"id": "c159", "lang": "en", "text": "ref 8548583323573", "expect": []}
+{"id": "c160", "lang": "en", "text": "ref 4589728690693", "expect": []}
+{"id": "c161", "lang": "en", "text": "ref 83253014350", "expect": []}
+{"id": "c162", "lang": "en", "text": "EID 784-1996-7638817-5", "expect": []}
+{"id": "c163", "lang": "en", "text": "EID 784-2012-3890470-0", "expect": []}
+{"id": "c164", "lang": "en", "text": "EID 784-1998-8955798-9", "expect": []}
+{"id": "c165", "lang": "en", "text": "EID 784-1973-7950205-9", "expect": []}
+{"id": "c166", "lang": "en", "text": "EID 784-1995-5240354-3", "expect": []}
+{"id": "c167", "lang": "en", "text": "EID 784-1979-9768252-1", "expect": []}
+{"id": "c168", "lang": "en", "text": "code 784186748804001", "expect": []}
+{"id": "c169", "lang": "en", "text": "code 784183297396281", "expect": []}
+{"id": "c170", "lang": "en", "text": "IBAN AE529901131421537738969", "expect": []}
+{"id": "c171", "lang": "en", "text": "IBAN BH09AYBC90905126559855", "expect": []}
+{"id": "c172", "lang": "en", "text": "IBAN KW83CYHV6568518350512482323923", "expect": []}
+{"id": "c173", "lang": "en", "text": "IBAN OM172842747224400138065", "expect": []}
+{"id": "c174", "lang": "en", "text": "IBAN QA95PNFT158607399408731942560", "expect": []}
+{"id": "c175", "lang": "en", "text": "IBAN SA3801198723214900954173", "expect": []}
+{"id": "c176", "lang": "en", "text": "IBAN DE89370400440532013000", "expect": []}
+{"id": "c177", "lang": "en", "text": "IBAN GB29NWBK60161331926819", "expect": []}
+{"id": "c178", "lang": "en", "text": "phone +20 100 123 4567", "expect": []}
+{"id": "c179", "lang": "en", "text": "phone +962 79 123 4567", "expect": []}
+{"id": "c180", "lang": "en", "text": "phone +44 20 7946 0958", "expect": []}
+{"id": "c181", "lang": "en", "text": "phone +1 415 555 0100", "expect": []}
+{"id": "c182", "lang": "en", "text": "phone +90 532 123 45 67", "expect": []}
+{"id": "c183", "lang": "en", "text": "phone +966 11 234 5678", "expect": []}
+{"id": "c184", "lang": "en", "text": "phone 011 234 5678", "expect": []}
+{"id": "c185", "lang": "en", "text": "phone +971 4 123 4567", "expect": []}
+{"id": "c186", "lang": "ar", "text": "التاريخ ٢٠٢٦-١١-٢٣", "expect": []}
+{"id": "c187", "lang": "ar", "text": "الساعة 14:30", "expect": []}
+{"id": "c188", "lang": "ar", "text": "السعر 1,250.00 ريال", "expect": []}
+{"id": "c189", "lang": "en", "text": "version 2.10.3", "expect": []}
+{"id": "c190", "lang": "en", "text": "port 8080", "expect": []}
+{"id": "c191", "lang": "en", "text": "dial +966 now", "expect": []}
+{"id": "c192", "lang": "en", "text": "Order #12345", "expect": []}
+{"id": "c193", "lang": "en", "text": "INV-1012345672", "expect": []}
+{"id": "c194", "lang": "en", "text": "build 20261123-0142", "expect": []}
+{"id": "c195", "lang": "en", "text": "SKU AB-2012345670", "expect": []}
+{"id": "c196", "lang": "en", "text": "user at example dot com", "expect": []}
+{"id": "c197", "lang": "en", "text": "ping @handle", "expect": []}
+{"id": "c198", "lang": "en", "text": "ratio 3.1415926535", "expect": []}
+{"id": "c199", "lang": "ar", "text": "العميل غاضب جدا من التأخير", "expect": []}
+{"id": "c200", "lang": "ar", "text": "قال محمد في الحديث", "expect": []}
+{"id": "c201", "lang": "ar", "text": "الموظف الذي استلم الطلب", "expect": []}
+{"id": "c202", "lang": "ar", "text": "السيد في المكتب الآن", "expect": []}
+{"id": "c203", "lang": "ar", "text": "تمت مراجعة الطلب اليوم", "expect": []}
+{"id": "c204", "lang": "ar", "text": "شكرا لتواصلك معنا", "expect": []}
+{"id": "c205", "lang": "ar", "text": "المريض بحاجة إلى متابعة", "expect": []}
+{"id": "c206", "lang": "ar", "text": "العميل لم يدفع بعد", "expect": []}
+{"id": "c207", "lang": "ar", "text": "سافر إلى الرياض", "expect": []}
+{"id": "c208", "lang": "ar", "text": "هذه رسالة تجريبية بدون بيانات", "expect": []}

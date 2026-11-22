@@ -93,6 +93,15 @@ class PhoneTest(unittest.TestCase):
         self.assertEqual(hits("+966 11 123 4567"), [])
         self.assertEqual(hits("0401234567"), [])
 
+    def test_foreign_number_hides_no_id(self):
+        self.assertEqual(hits("+44 20 7946 0958"), [])
+
+    def test_id_after_phone_in_same_run(self):
+        self.assertEqual(
+            hits("+966 50 123 4567 1012345672"),
+            [("PHONE", "+966 50 123 4567"), ("SA_ID", "1012345672")],
+        )
+
 
 class EmailTest(unittest.TestCase):
     def test_email(self):
