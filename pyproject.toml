@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,12 +7,12 @@ name = "arabic-pii"
 version = "0.1.0"
 description = "Find and mask Arabic and GCC personal data (Saudi ID, Iqama, Emirates ID, GCC IBANs and phones, Arabic names) before it reaches a model provider."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Sohaib Thiab" }]
 requires-python = ">=3.10"
 keywords = ["pii", "arabic", "redaction", "claude-code", "privacy", "gcc", "data-protection", "ai-agents"]
 classifiers = [
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Natural Language :: Arabic",
     "Topic :: Security",
