@@ -1,6 +1,8 @@
 """Structured recognizers for Arabic and GCC personal data."""
 import re
 
+from .names import find_names, fold
+
 # Arabic-Indic and Persian digits map to ASCII, Unicode dashes to "-".
 # Every mapping is one character to one character, so offsets in the
 # normalised text are offsets in the original text.
@@ -118,6 +120,8 @@ def scan(text, min_confidence="low"):
         Finding(t, s, e, text[s:e], "high", re.sub(r"[ -]", "", norm[s:e]).upper())
         for t, s, e in spans
     ]
+    for s, e, conf in find_names(text):
+        found.append(Finding("AR_NAME", s, e, text[s:e], conf, " ".join(fold(text[s:e]).split())))
     found = _resolve(found)
     if min_confidence == "high":
         found = [f for f in found if f.confidence == "high"]
