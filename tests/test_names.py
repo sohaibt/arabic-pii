@@ -28,6 +28,9 @@ class NameTest(unittest.TestCase):
         )
         self.assertEqual(names("السيد أبو خالد"), [("أبو خالد", "high")])
 
+    def test_cue_word_after_family_prefix(self):
+        self.assertEqual(names("المهندس عبدالعزيز آل الشيخ"), [("عبدالعزيز آل الشيخ", "high")])
+
     def test_attached_prefix_on_cue(self):
         self.assertEqual(names("والسيد ناصر الشمري"), [("ناصر الشمري", "high")])
         self.assertEqual(names("رسالة للسيد فهد"), [("فهد", "high")])

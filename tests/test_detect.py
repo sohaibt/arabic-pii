@@ -28,6 +28,7 @@ class SaudiIdTest(unittest.TestCase):
         self.assertEqual(hits("ref 3012345678"), [])
         self.assertEqual(hits("ts 10123456721"), [])
         self.assertEqual(hits("x1012345672"), [])
+        self.assertEqual(hits("INV-1012345672"), [])
 
     def test_two_values_side_by_side(self):
         self.assertEqual(

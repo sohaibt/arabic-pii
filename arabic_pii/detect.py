@@ -59,7 +59,8 @@ _IBAN = re.compile(
 )
 _EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 # A run of digit groups split by single spaces or dashes, maybe after "+".
-_CHUNK = re.compile(r"(?<![0-9A-Za-z+])\+?[0-9]+(?:[ -][0-9]+)*(?![0-9A-Za-z])")
+# Not glued to a letter code like "INV-".
+_CHUNK = re.compile(r"(?<![0-9A-Za-z+])(?<![A-Za-z]-)\+?[0-9]+(?:[ -][0-9]+)*(?![0-9A-Za-z])")
 _INTL = re.compile(
     r"9660?5[0-9]{8}|9710?5[024568][0-9]{7}|965[569][0-9]{7}"
     r"|974[3567][0-9]{7}|973[36][0-9]{7}|968[79][0-9]{7}"

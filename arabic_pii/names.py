@@ -74,11 +74,11 @@ def find_names(text):
     def span(k, max_words=6):
         """Last token index of a name starting at token k."""
         j, n = k, 1
-        if toks[k][2] in PREFIXES and adjacent(k, k + 1) and ok_word(k + 1):
+        if toks[k][2] in PREFIXES and adjacent(k, k + 1) and toks[k + 1][2] not in STOP:
             j, n = k + 1, 2
         while n < max_words and adjacent(j, j + 1):
             w = toks[j + 1][2]
-            if w in PREFIXES and adjacent(j + 1, j + 2) and ok_word(j + 2):
+            if w in PREFIXES and adjacent(j + 1, j + 2) and toks[j + 2][2] not in STOP:
                 j, n = j + 2, n + 2
             elif w in GIVEN or _nisba(w):
                 j, n = j + 1, n + 1
