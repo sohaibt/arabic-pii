@@ -116,6 +116,23 @@ def _number_spans(norm):
                     yield kind, m.start() + groups[i][0], m.start() + groups[j][1]
 
 
+# A bare 10-digit number that passes Luhn is too common to call an ID on
+# its own: one in ten Unix timestamps does. Saudi IDs and Iqamas are high
+# confidence only with a cue word shortly before them, otherwise low.
+_ID_CUE = re.compile(
+    r"هوي[ةته]|اقام[ةته]|سجل مدني|الاحوال|حفيظ[ةه]"
+    r"|\b(?:id|iqama|iqamah|national|identity|nin|resident|residence|residency)\b",
+    re.I,
+)
+_CUED = ("SA_ID", "SA_IQAMA")
+
+
+def _confidence(type, norm, start):
+    if type in _CUED and not _ID_CUE.search(fold(norm[max(0, start - 40):start])):
+        return "low"
+    return "high"
+
+
 def _resolve(found):
     """Keep the earliest, then longest, of overlapping findings."""
     found.sort(key=lambda f: (f.start, f.start - f.end))
@@ -134,7 +151,7 @@ def scan(text, min_confidence="low"):
     spans += [("EMAIL", m.start(), m.end()) for m in _EMAIL.finditer(norm)]
     spans += list(_number_spans(norm))
     found = [
-        Finding(t, s, e, text[s:e], "high", re.sub(r"[ -]", "", norm[s:e]).upper())
+        Finding(t, s, e, text[s:e], _confidence(t, norm, s), re.sub(r"[ -]", "", norm[s:e]).upper())
         for t, s, e in spans
     ]
     for s, e, conf in find_names(text):

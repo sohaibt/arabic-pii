@@ -6,8 +6,8 @@ arabic-pii is a small Python library, CLI and Claude Code hook. It runs on your 
 
 | Type | What | Check |
 |---|---|---|
-| `SA_ID` | Saudi national ID (10 digits, starts with 1) | Luhn |
-| `SA_IQAMA` | Saudi Iqama (10 digits, starts with 2) | Luhn |
+| `SA_ID` | Saudi national ID (10 digits, starts with 1) | Luhn; `high` after a cue word (هوية، ID …), else `low` |
+| `SA_IQAMA` | Saudi Iqama (10 digits, starts with 2) | Luhn; `high` after a cue word (إقامة، iqama …), else `low` |
 | `AE_ID` | Emirates ID (`784-YYYY-NNNNNNN-C`) | Luhn + year |
 | `IBAN` | SA, AE, KW, QA, BH, OM IBANs | length + mod-97 |
 | `PHONE` | GCC mobiles: +966, +971, +965, +974, +973, +968, and local `05…` | prefix + length |
@@ -34,7 +34,7 @@ Python 3.10 or newer. No other dependencies, and no model download.
 $ echo "رقم الهوية ١٠١٢٣٤٥٦٧٢" | arabic-pii scan
 ```
 
-`scan` takes files or stdin. For each finding it prints JSON with the source, type, start and end offsets, confidence, rule version and a SHA-256 of the value. It never prints the value itself. It exits with 1 if it found anything, so you can use it in CI or a pre-commit check. Add `--min-confidence high` to skip list-only name matches.
+`scan` takes files or stdin. For each finding it prints JSON with the source, type, start and end offsets, confidence, rule version and a SHA-256 of the value. It never prints the value itself. It exits with 1 if it found anything, so you can use it in CI or a pre-commit check. Add `--min-confidence high` to skip list-only name matches and Saudi ID or Iqama numbers with no cue word before them. One in ten Unix timestamps passes the Luhn check, so a bare 10-digit number is only `low`.
 
 ### Mask and unmask
 
@@ -59,11 +59,13 @@ Add this to `.claude/settings.json` (one project) or `~/.claude/settings.json` (
       { "hooks": [{ "type": "command", "command": "arabic-pii hook --mode block" }] }
     ],
     "PreToolUse": [
-      { "matcher": "*", "hooks": [{ "type": "command", "command": "arabic-pii hook --mode mask" }] }
+      { "matcher": "*", "hooks": [{ "type": "command", "command": "arabic-pii hook --mode mask --min-confidence high" }] }
     ]
   }
 }
 ```
+
+Tool inputs are full of numbers (timestamps, order IDs), so the PreToolUse hook uses `--min-confidence high`: it skips bare 10-digit numbers and list-only names. Drop the flag to catch those too, at the cost of more false alarms.
 
 - `--mode block` stops a prompt or tool call that contains personal data and tells you which types it found.
 - `--mode mask` on **PreToolUse** replaces the values in the tool input with placeholders and asks you to approve the changed call.

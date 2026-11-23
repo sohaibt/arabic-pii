@@ -110,9 +110,18 @@ class EmailTest(unittest.TestCase):
 
 class FindingTest(unittest.TestCase):
     def test_structured_are_high_confidence_and_sorted(self):
-        found = scan("a@b.co and 1012345672")
+        found = scan("a@b.co and ID 1012345672")
         self.assertEqual([f.type for f in found], ["EMAIL", "SA_ID"])
         self.assertTrue(all(f.confidence == "high" for f in found))
+
+    def test_bare_ids_are_low_confidence(self):
+        # 1763000005 is a Unix timestamp that passes Luhn.
+        for text in ("date -r 1763000005", "1012345672", "user_id=1012345672"):
+            self.assertEqual([(f.type, f.confidence) for f in scan(text)], [("SA_ID", "low")], text)
+        self.assertEqual(scan("date -r 1763000005", "high"), [])
+        for text in ("رقم الهوية: 1012345672", "هويته ١٠١٢٣٤٥٦٧٢", "الإقامة 1012345672",
+                     "Iqama no. 1012345672", '{"id": 1012345672}', "National ID 1012 345 672"):
+            self.assertEqual([f.confidence for f in scan(text)], ["high"], text)
 
 
 if __name__ == "__main__":

@@ -162,8 +162,9 @@ for i, (first, last) in enumerate([("ناصر", "الشمري"), ("علي", "ا�
     n = "5" + R.choice("0345689") + digits(7)
     phone = script("0" + n)
     t, lang = COMBO[i % len(COMBO)]
+    # The CSV-style row has no cue word before the ID, so it is low.
     add(lang, t.format(n=name, i=sid, p=phone),
-        [("AR_NAME", name, "high"), ("SA_ID" if sid.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))[0] == "1" else "SA_IQAMA", sid, "high"),
+        [("AR_NAME", name, "high"), ("SA_ID" if sid.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))[0] == "1" else "SA_IQAMA", sid, "low" if t.startswith("{i}") else "high"),
          ("PHONE", phone, "high")])
 
 # ---- negatives (look-alikes) -----------------------------------------------
