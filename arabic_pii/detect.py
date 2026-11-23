@@ -3,12 +3,14 @@ import re
 
 from .names import find_names, fold
 
-# Arabic-Indic and Persian digits map to ASCII, Unicode dashes to "-".
+# Arabic-Indic and Persian digits map to ASCII, Unicode dashes to "-",
+# bidi marks (LRM, RLM, ALM) and no-break spaces to " ", so a number
+# copied from an Arabic app with marks inside it is still one number.
 # Every mapping is one character to one character, so offsets in the
 # normalised text are offsets in the original text.
 _TABLE = str.maketrans(
-    "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹‐‑‒–—−",
-    "0123456789" "0123456789" "------",
+    "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹‐‑‒–—−" "\u200e\u200f\u061c\u00a0\u202f",
+    "0123456789" "0123456789" "------" "     ",
 )
 
 

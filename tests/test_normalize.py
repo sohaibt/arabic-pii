@@ -14,6 +14,12 @@ class NormalizeTest(unittest.TestCase):
     def test_unicode_dashes_become_hyphen(self):
         self.assertEqual(normalize("784–1990"), "784-1990")
 
+    def test_bidi_marks_and_nbsp_split_numbers(self):
+        from arabic_pii.detect import scan
+        for sep in ("\u200e", "\u200f", "\u061c", "\u00a0", "\u202f"):
+            text = "الهوية 10123" + sep + "45672"
+            self.assertEqual([(f.type, f.text) for f in scan(text)], [("SA_ID", text[7:])])
+
 
 class ChecksumTest(unittest.TestCase):
     def test_luhn(self):

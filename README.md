@@ -19,8 +19,10 @@ Arabic-Indic (٠١٢) and Persian (۰۱۲) digits work, and so do digits split b
 ## Install
 
 ```
-pip install arabic-pii
+pip install git+https://github.com/sohaibt/arabic-pii
 ```
+
+Not on PyPI yet.
 
 Python 3.10 or newer. No other dependencies, and no model download.
 
@@ -48,13 +50,27 @@ The same value always gets the same placeholder, even when it is written with di
 
 ### Claude Code hook
 
-In your Claude Code settings, add a `command` hook that runs `arabic-pii hook --mode block` for the UserPromptSubmit event, and one that runs `arabic-pii hook --mode mask` for the PreToolUse event with matcher `*`. See the Claude Code hooks documentation for the settings format.
+Add this to `.claude/settings.json` (one project) or `~/.claude/settings.json` (all projects):
+
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "arabic-pii hook --mode block" }] }
+    ],
+    "PreToolUse": [
+      { "matcher": "*", "hooks": [{ "type": "command", "command": "arabic-pii hook --mode mask" }] }
+    ]
+  }
+}
+```
 
 - `--mode block` stops a prompt or tool call that contains personal data and tells you which types it found.
 - `--mode mask` on **PreToolUse** replaces the values in the tool input with placeholders and asks you to approve the changed call.
 - `--mode mask` on **UserPromptSubmit** holds the prompt back and shows you a masked version to send instead. Claude Code does not let a hook rewrite a prompt. What the hook shows goes to you, not to the model.
 - Every hit adds a line to `~/.arabic-pii/receipts.jsonl` (`--receipt PATH` to change) with the event, tool, action and the hash-only findings.
 - If the hook cannot read its input, it exits with code 2, which blocks the call. It fails closed.
+- The hook checks what goes **into** a prompt or tool call. It does not see tool **output**: if the agent reads a file or runs a command whose output holds personal data, that output reaches the model unchecked. Run `arabic-pii scan` on such files first.
 
 ### Python
 
@@ -82,7 +98,6 @@ print(unmask(masked, vault))  # IBAN SA0380000000608010167519
 
 - Names are found with cue words and a short name list, not a model. A name with no cue and no second name part is missed (`محمد` on its own is not flagged, on purpose).
 - Local phone forms are covered only for `05…` numbers (Saudi Arabia and the UAE). The other GCC numbers need their country code (`+965`, `00974`, …). Landlines are not covered.
-- Invisible bidi marks (RLM/LRM) or no-break spaces inside a number stop it from matching.
 - The receipt hash is a plain SHA-256. A 10-digit ID can be brute-forced from its hash, so keep receipts private.
 
 ## Development
