@@ -1,4 +1,3 @@
 include LICENSE README.md
 recursive-include tests *.py
 recursive-include tests/fixtures *.jsonl
-recursive-include docs *.md
