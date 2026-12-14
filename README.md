@@ -1,5 +1,7 @@
 # arabic-pii
 
+[![PyPI](https://img.shields.io/pypi/v/arabic-pii)](https://pypi.org/project/arabic-pii/)
+
 Find and mask Arabic and GCC personal data before it reaches a model provider.
 
 arabic-pii is a small Python library, CLI and Claude Code hook. It runs on your machine and uses only the standard library. It finds:
