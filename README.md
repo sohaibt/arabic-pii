@@ -19,10 +19,8 @@ Arabic-Indic (٠١٢) and Persian (۰۱۲) digits work, and so do digits split b
 ## Install
 
 ```
-pip install git+https://github.com/sohaibt/arabic-pii
+pip install arabic-pii
 ```
-
-Not on PyPI yet.
 
 Python 3.10 or newer. No other dependencies, and no model download.
 
