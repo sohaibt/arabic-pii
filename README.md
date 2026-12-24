@@ -34,7 +34,7 @@ Python 3.10 or newer. No other dependencies, and no model download.
 $ echo "رقم الهوية ١٠١٢٣٤٥٦٧٢" | arabic-pii scan
 ```
 
-`scan` takes files or stdin. For each finding it prints JSON with the source, type, start and end offsets, confidence, rule version and a SHA-256 of the value. It never prints the value itself. It exits with 1 if it found anything, so you can use it in CI or a pre-commit check. Add `--min-confidence high` to skip list-only name matches and Saudi ID or Iqama numbers with no cue word before them. One in ten Unix timestamps passes the Luhn check, so a bare 10-digit number is only `low`.
+`scan` takes files, directories or stdin. A directory is walked recursively in sorted order, skipping VCS, cache and build folders plus binary or non-UTF-8 files. For each finding it prints JSON with the source, type, start and end offsets, confidence, rule version and a SHA-256 of the value. It never prints the value itself. It exits with 1 if it found anything, so you can use it in CI or a pre-commit check. Add `--min-confidence high` to skip list-only name matches and Saudi ID or Iqama numbers with no cue word before them. One in ten Unix timestamps passes the Luhn check, so a bare 10-digit number is only `low`. `arabic-pii --version` prints the installed version.
 
 ### Mask and unmask
 
@@ -46,7 +46,7 @@ $ echo "اتصل بـ <AR_NAME_1> على <PHONE_1>" | arabic-pii unmask
 اتصل بـ محمد بن سعد على 0501234567
 ```
 
-The same value always gets the same placeholder, even when it is written with different digits. The values are kept in a local vault file, `~/.arabic-pii/vault.json`, which only you can read (mode 0600). Use `--vault PATH` to choose another file.
+The same value always gets the same placeholder, even when it is written with different digits. The values are kept in a local vault file, `~/.arabic-pii/vault.json`, which only you can read (mode 0600). Use `--vault PATH` to choose another file. `mask` and `unmask` accept `-o` / `--output PATH` to write UTF-8 to a file, including the same path as the input.
 
 ### Claude Code hook
 
