@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def run(args, stdin=""):
     return subprocess.run(
         [sys.executable, "-m", "arabic_pii"] + args,
-        input=stdin, capture_output=True, text=True, cwd=ROOT,
+        input=stdin, capture_output=True, encoding="utf-8", cwd=ROOT,
     )
 
 
@@ -92,6 +92,54 @@ class CliTest(unittest.TestCase):
         self.assertEqual(r.returncode, 1, r.stderr)
         sources = [item["source"] for item in json.loads(r.stdout)["findings"]]
         self.assertEqual(sources, [os.path.join(root, "a", "m.txt")])
+        self.assertEqual(json.loads(r.stdout)["skipped"], [os.path.join(root, "bin.dat")])
+        self.assertIn("1 file(s) not checked", r.stderr)
+
+    def write(self, name, raw):
+        path = os.path.join(self.tmp.name, name)
+        with open(path, "wb") as fh:
+            fh.write(raw)
+        return path
+
+    def test_scan_reads_windows_1256_and_utf_16(self):
+        text = "رقم الهوية 1012345672\n"
+        for enc in ("cp1256", "utf-16"):
+            path = self.write(enc + ".csv", text.encode(enc))
+            for target in (path, self.tmp.name):
+                r = run(["scan", "--min-confidence", "high", target])
+                self.assertEqual(r.returncode, 1, r.stderr)
+                [f] = json.loads(r.stdout)["findings"]
+                self.assertEqual(text[f["start"]:f["end"]], "1012345672")
+            os.remove(path)
+
+    def test_errors_exit_2_without_a_traceback(self):
+        binary = self.write("x.bin", b"a\x00b")
+        legacy = self.write("old.txt", "رقم الهوية".encode("cp1256"))
+        bad_vault = self.write("bad.json", b"{")
+        missing = os.path.join(self.tmp.name, "missing.txt")
+        ok = ["--vault", self.vault]
+        for args in (["scan", binary], ["mask", missing] + ok, ["unmask", missing] + ok,
+                     ["mask", legacy, "-o", legacy] + ok,
+                     ["unmask", "--vault", bad_vault], ["mask", "--vault", bad_vault]):
+            r = run(args)
+            self.assertEqual((r.returncode, r.stdout), (2, ""), args)
+            self.assertRegex(r.stderr, r"\Aarabic-pii: .*\n\Z")
+        with open(legacy, "rb") as fh:
+            self.assertEqual(fh.read(), "رقم الهوية".encode("cp1256"))
+
+    def test_crlf_offsets_and_bytes_are_kept(self):
+        raw = b"line1\r\nline2\r\nID 1012345672\r\n"
+        path = self.write("crlf.txt", raw)
+        for r in (run(["scan", path]), subprocess.run(
+                [sys.executable, "-m", "arabic_pii", "scan"], input=raw, capture_output=True, cwd=ROOT)):
+            [f] = json.loads(r.stdout)["findings"]
+            self.assertEqual(raw[f["start"]:f["end"]], b"1012345672")
+        run(["mask", "--vault", self.vault, path, "-o", path])
+        with open(path, "rb") as fh:
+            self.assertEqual(fh.read(), b"line1\r\nline2\r\nID <SA_ID_1>\r\n")
+        run(["unmask", "--vault", self.vault, path, "-o", path])
+        with open(path, "rb") as fh:
+            self.assertEqual(fh.read(), raw)
 
     def test_scan_missing_explicit_path_exits_nonzero(self):
         r = run(["scan", os.path.join(self.tmp.name, "missing.txt")])

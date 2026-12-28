@@ -1,12 +1,13 @@
 """arabic-pii command line: scan, mask, unmask, hook."""
 import argparse
+import codecs
 import json
 import os
 import sys
 
 from . import hook
 from .detect import scan
-from .mask import RULES_VERSION, load_vault, mask, receipt, save_vault, unmask
+from .mask import RULES_VERSION, load_vault, mask, open_vault, receipt, unmask
 
 SKIP_DIRS = {
     ".git", ".hg", ".svn", "__pycache__", "node_modules", ".venv", "venv",
@@ -23,24 +24,42 @@ def _package_version():
         return __version__
 
 
-def _read(path):
+# Files are read and written as bytes: text mode would turn CRLF into LF,
+# which shifts every offset and changes the masked file.
+def _read_bytes(path):
     if path in (None, "-"):
-        return sys.stdin.read()
-    with open(path, encoding="utf-8") as fh:
+        return sys.stdin.buffer.read()
+    with open(path, "rb") as fh:
         return fh.read()
 
 
+def _read(path):
+    """Text to mask. UTF-8 only: a wrong guess here would damage the output."""
+    try:
+        return _read_bytes(path).decode("utf-8")
+    except UnicodeDecodeError:
+        raise ValueError("%s is not UTF-8, convert it first" % (path or "stdin"))
+
+
 def _write(text, path):
+    raw = text.encode("utf-8")
     if path:
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(text)
+        with open(path, "wb") as fh:
+            fh.write(raw)
     else:
-        sys.stdout.write(text)
+        sys.stdout.buffer.write(raw)
 
 
-def _is_binary(path):
-    with open(path, "rb") as fh:
-        return b"\x00" in fh.read(8192)
+def _decode(raw):
+    """Text to scan: UTF-16 with a BOM, UTF-8, else Windows-1256. None if binary."""
+    if raw.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        return raw.decode("utf-16", "replace")
+    if b"\x00" in raw[:8192]:
+        return None
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("cp1256", "replace")
 
 
 def _iter_dir_files(root):
@@ -51,24 +70,37 @@ def _iter_dir_files(root):
 
 
 def _scan_sources(paths):
-    sources = []
+    """Return ([(name, text)], [files in a folder that could not be read as text])."""
+    sources, skipped = [], []
     for src in paths or ["-"]:
         if src != "-" and os.path.isdir(src):
             for path in _iter_dir_files(src):
                 try:
-                    if _is_binary(path):
-                        continue
-                    text = _read(path)
-                except (OSError, UnicodeDecodeError):
-                    continue
-                sources.append((path, text))
+                    text = _decode(_read_bytes(path))
+                except OSError:
+                    text = None
+                if text is None:
+                    skipped.append(path)
+                else:
+                    sources.append((path, text))
             continue
         name = "<stdin>" if src == "-" else src
-        sources.append((name, _read(src)))
-    return sources
+        text = _decode(_read_bytes(src))
+        if text is None:
+            raise ValueError("%s is not a text file" % name)
+        sources.append((name, text))
+    return sources, skipped
 
 
 def main(argv=None):
+    try:
+        return _main(argv)
+    except (OSError, ValueError) as exc:  # 1 means "found something", so not 1
+        print("arabic-pii: %s" % exc, file=sys.stderr)
+        return 2
+
+
+def _main(argv):
     p = argparse.ArgumentParser(prog="arabic-pii", description="Find and mask Arabic and GCC personal data.")
     p.add_argument("-V", "--version", action="version", version="%(prog)s " + _package_version())
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -99,20 +131,18 @@ def main(argv=None):
 
     if a.cmd == "scan":
         out = []
-        try:
-            sources = _scan_sources(a.files)
-        except OSError as exc:
-            print("arabic-pii: %s" % exc, file=sys.stderr)
-            return 2
+        sources, skipped = _scan_sources(a.files)
         for name, text in sources:
             out += [dict(source=name, **item) for item in receipt(scan(text, a.min_confidence))]
-        print(json.dumps({"rule_version": RULES_VERSION, "findings": out}, indent=1))
+        print(json.dumps({"rule_version": RULES_VERSION, "findings": out, "skipped": skipped}, indent=1))
+        if skipped:
+            print("arabic-pii: %d file(s) not checked, see \"skipped\"" % len(skipped), file=sys.stderr)
         return 1 if out else 0
 
     if a.cmd == "mask":
-        vault = load_vault(a.vault)
-        text, _ = mask(_read(a.file), vault, a.min_confidence)
-        save_vault(a.vault, vault)
+        text = _read(a.file)
+        with open_vault(a.vault) as vault:
+            text, _ = mask(text, vault, a.min_confidence)
         _write(text, a.output)
         return 0
 
@@ -121,11 +151,11 @@ def main(argv=None):
         return 0
 
     try:
-        data = json.loads(sys.stdin.read())
+        data = json.loads(sys.stdin.buffer.read())
         out = hook.handle(data, a.mode, a.vault, a.receipt, a.min_confidence)
     except Exception as exc:  # fail closed: exit 2 blocks the prompt or tool call
         print("arabic-pii hook error: %s" % exc, file=sys.stderr)
         return 2
     if out:
-        print(json.dumps(out, ensure_ascii=False))
+        print(json.dumps(out))  # ASCII, so printing cannot fail and let the call through
     return 0
