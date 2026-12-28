@@ -4,13 +4,14 @@ import re
 from .names import find_names, fold
 
 # Arabic-Indic and Persian digits map to ASCII, Unicode dashes to "-",
-# bidi marks (LRM, RLM, ALM) and no-break spaces to " ", so a number
+# bidi and zero-width marks and no-break spaces to " ", so a number
 # copied from an Arabic app with marks inside it is still one number.
 # Every mapping is one character to one character, so offsets in the
 # normalised text are offsets in the original text.
 _TABLE = str.maketrans(
-    "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹‐‑‒–—−" "\u200e\u200f\u061c\u00a0\u202f",
-    "0123456789" "0123456789" "------" "     ",
+    "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹‐‑‒–—−" "\u200e\u200f\u061c\u00a0\u202f"
+    "\u200b\u200c\u200d\u2060\ufeff\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069",
+    "0123456789" "0123456789" "------" + " " * 19,
 )
 
 
@@ -59,14 +60,43 @@ _IBAN = re.compile(
     + r")(?![A-Za-z0-9])",
     re.I,
 )
-_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+# 64 is the longest local part RFC 5321 allows. Without a limit, a long
+# unbroken run (base64, minified code) takes quadratic time.
+_EMAIL = re.compile(r"[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 # A run of digit groups split by single spaces or dashes, maybe after "+".
 # Not glued to a letter code like "INV-".
 _CHUNK = re.compile(r"(?<![0-9A-Za-z+])(?<![A-Za-z]-)\+?[0-9]+(?:[ -][0-9]+)*(?![0-9A-Za-z])")
 _INTL = re.compile(
-    r"9660?5[0-9]{8}|9710?5[024568][0-9]{7}|965[569][0-9]{7}"
+    r"9660?5[0-9]{8}|9710?5[024568][0-9]{7}|965(?:[569][0-9]|41)[0-9]{6}"
     r"|974[3567][0-9]{7}|973[36][0-9]{7}|968[79][0-9]{7}"
 )
+
+
+def _opt_parens(x):
+    return r"(?:\(%s\)|%s)" % (x, x)
+
+
+# Mobiles written with brackets or dots, like (050) 123-4567. Dots are read
+# only in these fixed shapes, so versions and IP addresses are left alone.
+_SEP = "[ .-]?"
+_PHONE_FMT = re.compile(
+    r"(?<![0-9A-Za-z+.])(?<![A-Za-z]-)(?:(?:"
+    + _opt_parens(r"(?:\+|00)?(?:966|971)") + _SEP + r"(?:\(0\)" + _SEP + ")?" + _opt_parens("0?5[0-9]")
+    + "|" + _opt_parens("05[0-9]") + ")" + _SEP + "[0-9]{3}" + _SEP + "[0-9]{4}"
+    + "|" + _opt_parens(r"(?:\+|00)?(?:965|968|973|974)") + _SEP + _opt_parens("[0-9]{4}") + _SEP + "[0-9]{4}"
+    + r")(?![0-9A-Za-z]|\.[0-9])"
+)
+_FOREIGN_CODE = re.compile(r"\+[0-9]{1,4}[ .-]?$")
+
+
+def _formatted_phones(norm):
+    """Yield (start, end) of mobiles that need the brackets-or-dots pattern."""
+    for m in _PHONE_FMT.finditer(norm):
+        run = m.group()
+        if not re.search(r"[(.]", run) or _FOREIGN_CODE.search(norm[max(0, m.start() - 6):m.start()]):
+            continue
+        if _classify(re.sub(r"[^0-9]", "", run), "+" in run) == "PHONE":
+            yield m.start(), m.end()
 
 
 def _classify(d, plus):
@@ -118,19 +148,31 @@ def _number_spans(norm):
 
 # A bare 10-digit number that passes Luhn is too common to call an ID on
 # its own: one in ten Unix timestamps does. Saudi IDs and Iqamas are high
-# confidence only with a cue word shortly before them, otherwise low.
+# confidence with a cue word shortly before them, or when written in Arabic
+# or Persian digits (timestamps and order IDs in code are not), otherwise low.
+# _EDGE lets a cue sit inside national_id or iqamaNumber. "id" itself needs a
+# real word boundary, because user_id and order_id are not national IDs.
+_EDGE = r"(?:\b|(?<=_)|(?=_)|(?-i:(?<=[a-z])(?=[A-Z])))"
 _ID_CUE = re.compile(
     r"هوي[ةته]|اقام[ةته]|سجل مدني|الاحوال|حفيظ[ةه]"
-    r"|\b(?:id|iqama|iqamah|national|identity|nin|resident|residence|residency)\b",
+    r"|\bid(?:_?(?:number|num|no))?\b"
+    r"|" + _EDGE + r"(?:iqamah?|national|nationalid|identity|nin|resident|residence|residency)" + _EDGE,
     re.I,
 )
 _CUED = ("SA_ID", "SA_IQAMA")
+_EASTERN_DIGIT = re.compile("[٠-٩۰-۹]")
 
 
-def _confidence(type, norm, start):
-    if type in _CUED and not _ID_CUE.search(fold(norm[max(0, start - 40):start])):
-        return "low"
-    return "high"
+def _confidence(type, text, norm, start, end, before):
+    if type not in _CUED or _EASTERN_DIGIT.search(text, start, end):
+        return "high"
+    window = (before + " " + norm[max(0, start - 40):start])[-40:]
+    return "high" if _ID_CUE.search(fold(window)) else "low"
+
+
+def _key(type, value):
+    """Canonical form. Dashes and dots are part of an email address."""
+    return (value if type == "EMAIL" else re.sub(r"[ ().-]", "", value)).upper()
 
 
 def _resolve(found):
@@ -144,14 +186,19 @@ def _resolve(found):
     return kept
 
 
-def scan(text, min_confidence="low"):
-    """Return non-overlapping Findings in text order."""
+def scan(text, min_confidence="low", before=""):
+    """Return non-overlapping Findings in text order.
+
+    before is text that comes just ahead of this one, such as a JSON key.
+    It is read for cue words only.
+    """
     norm = normalize(text)
     spans = [("IBAN", m.start(), m.end()) for m in _IBAN.finditer(norm) if iban_ok(m.group())]
     spans += [("EMAIL", m.start(), m.end()) for m in _EMAIL.finditer(norm)]
     spans += list(_number_spans(norm))
+    spans += [("PHONE", s, e) for s, e in _formatted_phones(norm)]
     found = [
-        Finding(t, s, e, text[s:e], _confidence(t, norm, s), re.sub(r"[ -]", "", norm[s:e]).upper())
+        Finding(t, s, e, text[s:e], _confidence(t, text, norm, s, e, before), _key(t, norm[s:e]))
         for t, s, e in spans
     ]
     for s, e, conf in find_names(text):

@@ -6,7 +6,7 @@ import json
 import os
 
 from .detect import scan
-from .mask import load_vault, mask, receipt, save_vault
+from .mask import mask, open_vault, receipt
 
 HOME = os.path.join(os.path.expanduser("~"), ".arabic-pii")
 VAULT = os.path.join(HOME, "vault.json")
@@ -14,15 +14,22 @@ RECEIPTS = os.path.join(HOME, "receipts.jsonl")
 
 
 def _strings(value, path=()):
-    """Yield (path, text) for every string inside a JSON value."""
+    """Yield (path, text) for every string and whole number in a JSON value."""
     if isinstance(value, str):
         yield path, value
+    elif isinstance(value, int) and not isinstance(value, bool):
+        yield path, str(value)
     elif isinstance(value, dict):
         for k, v in value.items():
             yield from _strings(v, path + (k,))
     elif isinstance(value, list):
         for i, v in enumerate(value):
             yield from _strings(v, path + (i,))
+
+
+def _name(path):
+    """The nearest JSON key, a cue for its value: {"national_id": "..."}."""
+    return next((str(k) for k in reversed(path) if isinstance(k, str)), "")
 
 
 def _set(obj, path, text):
@@ -56,7 +63,7 @@ def handle(data, mode="block", vault_path=VAULT, receipt_path=RECEIPTS, min_conf
         fields = list(_strings(data.get("tool_input") or {}))
     else:
         return None
-    hits = [(p, found) for p, text in fields for found in [scan(text, min_confidence)] if found]
+    hits = [(p, found) for p, text in fields for found in [scan(text, min_confidence, _name(p))] if found]
     if not hits:
         return None
     _log(receipt_path, event, data.get("tool_name"), mode, hits)
@@ -73,9 +80,8 @@ def handle(data, mode="block", vault_path=VAULT, receipt_path=RECEIPTS, min_conf
             "permissionDecisionReason": reason,
         }}
 
-    vault = load_vault(vault_path)
-    masked = {p: mask(text, vault, min_confidence)[0] for p, text in fields}
-    save_vault(vault_path, vault)
+    with open_vault(vault_path) as vault:
+        masked = {p: mask(text, vault, min_confidence, _name(p))[0] for p, text in fields}
     if event == "UserPromptSubmit":
         # Claude Code cannot rewrite a prompt, so hold it back and show the
         # masked version (the reason is shown to the user, not the model).

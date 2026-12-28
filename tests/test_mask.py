@@ -2,10 +2,12 @@ import hashlib
 import json
 import os
 import stat
+import subprocess
+import sys
 import tempfile
 import unittest
 
-from arabic_pii.mask import RULES_VERSION, load_vault, mask, receipt, save_vault, unmask
+from arabic_pii.mask import RULES_VERSION, load_vault, mask, open_vault, receipt, save_vault, unmask
 from arabic_pii.detect import scan
 
 
@@ -38,7 +40,55 @@ class MaskTest(unittest.TestCase):
         self.assertEqual(out, "وصل فهد الدوسري")
 
 
+    def test_similar_emails_do_not_share_a_placeholder(self):
+        vault, text = {}, "ab@x.co then a-b@x.co"
+        out, _ = mask(text, vault)
+        self.assertEqual(out, "<EMAIL_1> then <EMAIL_2>")
+        self.assertEqual(unmask(out, vault), text)
+
+    def test_placeholder_already_in_text_is_not_reused(self):
+        vault, text = {}, "template <PHONE_1>, real 0501234567, other 0559876543"
+        out, _ = mask(text, vault)
+        self.assertEqual(out, "template <PHONE_1>, real <PHONE_2>, other <PHONE_3>")
+        self.assertEqual(unmask(out, vault), text)
+
+
 class VaultFileTest(unittest.TestCase):
+    def test_parallel_masks_never_swap_values(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "vault.json")
+            texts = ["mobile 05012345%d" % i for i in range(10, 30)]
+            procs = [
+                subprocess.Popen(
+                    [sys.executable, "-m", "arabic_pii", "mask", "--vault", path], cwd=root,
+                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                )
+                for _ in texts
+            ]
+            for proc, text in zip(procs, texts):
+                proc.stdin.write(text.encode())
+                proc.stdin.close()
+            masked = []
+            for proc in procs:
+                with proc.stdout, proc.stderr:
+                    masked.append(proc.stdout.read().decode())
+                    err = proc.stderr.read().decode()
+                self.assertEqual(proc.wait(), 0, err)
+            vault = load_vault(path)
+            self.assertEqual([unmask(m, vault) for m in masked], texts)
+            self.assertEqual(sorted(os.listdir(d)), ["vault.json", "vault.json.lock"])
+
+    def test_error_inside_open_vault_saves_nothing_and_unlocks(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "vault.json")
+            with self.assertRaises(RuntimeError):
+                with open_vault(path) as vault:
+                    mask("0501234567", vault)
+                    raise RuntimeError
+            with open_vault(path) as vault:
+                self.assertEqual(vault, {})
+
     def test_save_is_private_and_loads(self):
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, "sub", "vault.json")

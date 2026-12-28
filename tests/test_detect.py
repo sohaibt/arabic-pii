@@ -1,3 +1,4 @@
+import time
 import unittest
 
 from arabic_pii.detect import scan
@@ -88,6 +89,21 @@ class PhoneTest(unittest.TestCase):
         self.assertEqual(hits("جوال ٠٥٠١٢٣٤٥٦٧"), [("PHONE", "٠٥٠١٢٣٤٥٦٧")])
         self.assertEqual(hits("mob 050-123-4567"), [("PHONE", "050-123-4567")])
 
+    def test_brackets_and_dots(self):
+        for p in ["(050) 123-4567", "050.123.4567", "+966 (50) 123 4567", "+966 (0)50 123 4567",
+                  "(+971) 50 123 4567", "+965.5000.1234", "٠٥٠.١٢٣.٤٥٦٧"]:
+            self.assertEqual(hits("call " + p + "."), [("PHONE", p)], p)
+        self.assertEqual(hits("(0501234567)"), [("PHONE", "0501234567")])
+        self.assertEqual(scan("(050) 123-4567")[0].key, "0501234567")
+
+    def test_dots_and_brackets_that_are_not_gcc_mobiles(self):
+        for text in ["10.123.45.672", "v1.012.345.672", "050.123.4567.89", "+20 (050) 123 4567",
+                     "f(050) 123", "1012.345.672"]:
+            self.assertEqual(hits(text), [], text)
+
+    def test_kuwait_41(self):
+        self.assertEqual(hits("+96541234567"), [("PHONE", "+96541234567")])
+
     def test_not_phones(self):
         self.assertEqual(hits("+20 100 123 4567"), [])
         self.assertEqual(hits("+966 11 123 4567"), [])
@@ -108,7 +124,40 @@ class EmailTest(unittest.TestCase):
         self.assertEqual(hits("راسلني على sara.q@example.com."), [("EMAIL", "sara.q@example.com")])
 
 
+    def test_dashes_and_dots_make_different_keys(self):
+        keys = {f.key for f in scan("ab@x.co a-b@x.co a.b@x.co")}
+        self.assertEqual(len(keys), 3)
+
+    def test_long_unbroken_text_is_fast(self):
+        # Took minutes when the pattern was quadratic.
+        start = time.perf_counter()
+        self.assertEqual(hits("a" * 500_000), [])
+        self.assertLess(time.perf_counter() - start, 10)
+
+
 class FindingTest(unittest.TestCase):
+    def test_cue_inside_a_field_name(self):
+        for text in ("national_id=1012345672", "nationalId: 1012345672", '{"iqama_number": "2012345670"}',
+                     "customerIqama=2012345670", "NATIONAL_ID=1012345672", "id_number 1012345672"):
+            self.assertEqual([f.confidence for f in scan(text)], ["high"], text)
+        for text in ("user_id=1012345672", "orderId=1012345672", "international 1012345672"):
+            self.assertEqual([f.confidence for f in scan(text)], ["low"], text)
+
+    def test_eastern_digits_are_high_without_a_cue(self):
+        for text in ("echo ١٠١٢٣٤٥٦٧٢", "echo ۱۰۱۲۳۴۵۶۷۲"):
+            self.assertEqual([f.confidence for f in scan(text)], ["high"], text)
+
+    def test_before_is_only_read_for_cues(self):
+        [f] = scan("1012345672", "high", before="national_id")
+        self.assertEqual((f.start, f.end), (0, 10))
+        self.assertEqual(scan("1012345672", "high", before="user_id"), [])
+
+    def test_invisible_marks_inside_a_number(self):
+        for mark in "\u200b\u200c\u200d\u2060\ufeff\u202a\u202c\u2066\u2069":
+            text = "ID 1012" + mark + "345672"
+            [f] = scan(text)
+            self.assertEqual((f.key, f.start, f.end), ("1012345672", 3, len(text)))
+
     def test_structured_are_high_confidence_and_sorted(self):
         found = scan("a@b.co and ID 1012345672")
         self.assertEqual([f.type for f in found], ["EMAIL", "SA_ID"])
