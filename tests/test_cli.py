@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def run(args, stdin=""):
     return subprocess.run(
         [sys.executable, "-m", "arabic_pii"] + args,
-        input=stdin, capture_output=True, text=True, cwd=ROOT,
+        input=stdin, capture_output=True, encoding="utf-8", cwd=ROOT,
     )
 
 

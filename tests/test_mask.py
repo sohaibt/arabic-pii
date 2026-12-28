@@ -96,7 +96,8 @@ class VaultFileTest(unittest.TestCase):
             vault = {}
             mask("1012345672", vault)
             save_vault(path, vault)
-            self.assertEqual(stat.S_IMODE(os.stat(path).st_mode), 0o600)
+            if os.name == "posix":
+                self.assertEqual(stat.S_IMODE(os.stat(path).st_mode), 0o600)
             self.assertEqual(load_vault(path), vault)
 
 
